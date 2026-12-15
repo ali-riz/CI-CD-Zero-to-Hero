@@ -11,9 +11,7 @@ pipeline {
         echo 'Checking out our GitHub repository'
         checkout scm
         sh 'pwd'
-        sh 'ls -ltr'
-    }
-}
+                sh 'ls -ltr'
     }
     stage('Build and Test') {
       steps {
