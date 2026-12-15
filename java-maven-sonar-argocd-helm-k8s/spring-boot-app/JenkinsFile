@@ -5,33 +5,26 @@ pipeline {
       args '--user root -v /var/run/docker.sock:/var/run/docker.sock'
     }
   }
+
   stages {
     stage('Checkout') {
-    steps {
-        echo 'Checking out our GitHub repository'
-pipeline {
-  agent {
-    docker {
-      image 'abhishekf5/maven-abhishek-docker-agent:v1'
-      args '--user root -v /var/run/docker.sock:/var/run/docker.sock' // mount Docker socket to access the host's Docker daemon
-    }
-  }
-  stages {
-    stage('Checkout') {
-    steps {
+      steps {
         echo 'Checking out our GitHub repository'
         checkout scm
         sh 'pwd'
-                sh 'ls -ltr'
+        sh 'ls -ltr'
+      }
     }
-}
+
     stage('Build and Test') {
       steps {
         sh 'ls -ltr'
         // build the project and create a JAR file
-        sh 'cd java-maven-sonar-argocd-helm-k8s/spring-boot-app && mvn clean package'
+        sh 'cd java-maven-argocd-helm-k8s/spring-boot-app && mvn clean package'
       }
     }
+
+
     stage('Static Code Analysis') {
       environment {
         SONAR_URL = "http://13.203.103.1:9000"
