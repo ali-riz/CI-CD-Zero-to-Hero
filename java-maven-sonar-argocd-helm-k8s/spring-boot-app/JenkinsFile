@@ -27,7 +27,7 @@ pipeline {
 
     stage('Static Code Analysis') {
     environment {
-        SONAR_URL = "http://host.docker.internal:9001"
+        SONAR_URL = "http://host.docker.internal:9002"
     }
     steps {
         withCredentials([string(credentialsId: 'sonarqube', variable: 'SONAR_AUTH_TOKEN')]) {
